@@ -65,14 +65,13 @@ STRING is the completion candidate to act on, while STATUS has the
 meaning described in Info node `(elisp) Completion Variables'.
 DELETE-START and DELETE-END are buffer positions whose text is replaced
 by `denote-link'.  ID-ONLY has the same meaning as in `denote-link'."
-  (when (eq status 'finished)
-    (when-let* ((file (expand-file-name string (denote-directory))))
-      (delete-region delete-start delete-end)
-      (denote-link
-       file
-       (denote-filetype-heuristics buffer-file-name)
-       (denote-get-link-description file)
-       id-only))))
+  (when (and (eq status 'finished) string)
+    (delete-region delete-start delete-end)
+    (denote-link
+     string
+     (denote-filetype-heuristics buffer-file-name)
+     (denote-get-link-description string)
+     id-only)))
 
 (defun denote-completion--get-prefix ()
   "Return regular expression with `denote-completion-prefix' in front."
