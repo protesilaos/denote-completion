@@ -78,6 +78,8 @@ by `denote-link'.  ID-ONLY has the same meaning as in `denote-link'."
   "Return regular expression with `denote-completion-prefix' in front."
   (concat (regexp-quote denote-completion-prefix) "\\([^[:space:]]*\\)"))
 
+(declare-function thing-at-point-looking-at "thingatpt" (regexp &optional distance))
+
 (defun denote-completion--subr (id-only)
   "Subroutine to `denote-link' with ID-ONLY and `denote-completion-prefix'."
   (when-let* ((files (denote-completion--get-files))
