@@ -40,4 +40,3 @@ By the way, I have explained the `completion-at-point-functions` here:
 + Git repository: <https://github.com/protesilaos/denote-completion>
 + Backronym: DENOTE ... Completion Only Makes Pertinent Links
   Everywhere That Individuals Organise Notes.
-
