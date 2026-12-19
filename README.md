@@ -27,6 +27,22 @@ By the way, I have explained the `completion-at-point-functions` here:
 
 ## Sample configuration
 
+The package is not on GNU ELPA yet, so you have to install it from
+source.
+
+```elisp
+(use-package denote-completion
+  :init
+  ;; Then upgrade it with the command `package-vc-upgrade' or `package-vc-upgrade-all'.
+  (unless (package-installed-p 'denote-completion)
+    (package-vc-install "https://github.com/protesilaos/denote-completion.git"))
+  :config
+  (add-hook 'completion-at-point-functions #'denote-completion-link))
+```
+
+Once I put it on GNU ELPA, you can use this instead and delete
+the package you had built from source:
+
 ```elisp
 (use-package denote-completion
   :ensure t
