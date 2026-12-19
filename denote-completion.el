@@ -103,7 +103,7 @@ right after the `denote-completion-prefix'."
 (defun denote-completion--everywhere-subr (id-only)
   "Subroutine to `denote-link' with ID-ONLY and no `denote-completion-prefix'."
   (when-let* ((files (denote-completion--get-files))
-              (bounds (bounds-of-thing-at-point 'word))
+              (bounds (bounds-of-thing-at-point 'symbol))
               (beginning (car bounds))
               (end (cdr bounds)))
     (list beginning end files
