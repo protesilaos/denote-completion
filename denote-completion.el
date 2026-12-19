@@ -6,7 +6,7 @@
 ;; Maintainer: Protesilaos <info@protesilaos.com>
 ;; URL: https://github.com/protesilaos/denote-completion
 ;; Version: 0.0.0
-;; Package-Requires: ((emacs "28.1") (denote "4.3.0") (denote-data "0.1.1"))
+;; Package-Requires: ((emacs "28.1") (denote "4.3.0") (denote-data "0.1.3"))
 
 ;; This file is NOT part of GNU Emacs.
 
@@ -28,11 +28,6 @@
 ;; The `completion-at-point-functions' backends for Denote.
 
 ;;; Code:
-
-;; FIXME 2026-12-17: This works reliably with `corfu' but not with
-;; `company' or the *Completions*.  I suspect it has to do with the
-;; `completion-styles' because it happens when I am trying to match a
-;; substring.
 
 (require 'denote)
 (require 'denote-data)
@@ -88,7 +83,6 @@ by `denote-link'.  ID-ONLY has the same meaning as in `denote-link'."
               (end-of-input (match-end 1)))
     (when (<= beginning-of-input (point) end-of-input)
       (list beginning-of-input end-of-input files
-            :exclusive 'no
             :category 'denote-file
             :exit-function
             (lambda (string status)
@@ -113,7 +107,6 @@ right after the `denote-completion-prefix'."
               (beginning (car bounds))
               (end (cdr bounds)))
     (list beginning end files
-          :exclusive 'no
           :category 'denote-file
           :exit-function
           (lambda (string status)
