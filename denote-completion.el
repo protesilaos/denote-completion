@@ -115,7 +115,8 @@ right after the `denote-completion-prefix'."
 ;;;###autoload
 (defun denote-completion-link-everywhere ()
   "A `completion-at-point-functions' for Denote.
-Do a `denote-link' if `completion-at-point' is called with any text before point.
+Do a `denote-link' if `completion-at-point' is called with any text
+before point.
 
 This is unlike `denote-completion-link', which relies on a prefix, as
 noted in its documentation."
