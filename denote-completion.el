@@ -67,6 +67,7 @@
   "Prefix string for `denote-completion-link'.
 The function `denote-completion-link-everywhere' triggers without a prefix."
   :group 'denote-completion
+  :package-version '(denote-completion . "0.1.0")
   :type 'string)
 
 (defun denote-completion--get-files ()
