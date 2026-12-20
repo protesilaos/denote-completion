@@ -105,11 +105,11 @@ by `denote-link'.  ID-ONLY has the same meaning as in `denote-link'."
 
 (defun denote-completion--subr (id-only)
   "Subroutine to `denote-link' with ID-ONLY and `denote-completion-prefix'."
-  (when-let* ((files (denote-completion--get-files))
-              (_ (thing-at-point-looking-at (denote-completion--get-prefix)))
+  (when-let* ((_ (thing-at-point-looking-at (denote-completion--get-prefix)))
               (beginning-of-prefix (match-beginning 0))
               (beginning-of-input (match-beginning 1))
-              (end-of-input (match-end 1)))
+              (end-of-input (match-end 1))
+              (files (denote-completion--get-files)))
     (when (<= beginning-of-input (point) end-of-input)
       (list beginning-of-input end-of-input files
             :category 'denote-file
@@ -131,10 +131,10 @@ right after the `denote-completion-prefix'."
 
 (defun denote-completion--everywhere-subr (id-only)
   "Subroutine to `denote-link' with ID-ONLY and no `denote-completion-prefix'."
-  (when-let* ((files (denote-completion--get-files))
-              (bounds (bounds-of-thing-at-point 'symbol))
+  (when-let* ((bounds (bounds-of-thing-at-point 'symbol))
               (beginning (car bounds))
-              (end (cdr bounds)))
+              (end (cdr bounds))
+              (files (denote-completion--get-files)))
     (list beginning end files
           :category 'denote-file
           :exit-function
