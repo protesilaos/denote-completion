@@ -65,10 +65,30 @@
 
 (defcustom denote-completion-prefix "@"
   "Prefix string for `denote-completion-link'.
-The function `denote-completion-link-everywhere' triggers without a prefix."
+To further test if the prefix is appropriate in the given context, use
+the `denote-completion-prefix-predicate'.
+
+The functions `denote-completion-link-everywhere' and
+`denote-completion-link-everywhere-id-only' trigger without a prefix."
   :group 'denote-completion
   :package-version '(denote-completion . "0.1.0")
   :type 'string)
+
+(defcustom denote-completion-prefix-predicate nil
+  "Predicate function to determine if `denote-completion-prefix' is valid.
+The function must accept two arguments, the `denote-completion-prefix'
+and the buffer position at the start of the prefix.  It must then return
+either nil, to signify that the prefix is not acceptable in the context,
+or non-nil to allow completion to continue.
+
+If this user option is set to any bslur beside a function, then it is
+ignored.  In that case, only the `denote-completion-prefix' is checked
+and it is accepted anywhere in the buffer."
+  :group 'denote-completion
+  :package-version '(denote-completion . "0.1.0")
+  :type '(choice
+          (const :tag "No extra check beside the prefix (default)" nil)
+          (function :tag "Function to test if the prefix is accepted in the context")))
 
 (defun denote-completion--get-files ()
   "Return files relative to the variable `denote-directory'."
@@ -102,12 +122,22 @@ by `denote-link'.  ID-ONLY has the same meaning as in `denote-link'."
   "Return regular expression with `denote-completion-prefix' in front."
   (concat (regexp-quote denote-completion-prefix) "\\([^[:space:]]*\\)"))
 
+(defun denote-completion--prefix-p (beginning-of-prefix)
+  "Do what `denote-completion-prefix-predicate' describes.
+If `denote-completion-prefix-predicate' is bound to a function, call it
+with `denote-completion-prefix' and BEGINNING-OF-PREFIX as arguments and
+return whatever it returns.  Else return non-nil."
+  (if (functionp denote-completion-prefix-predicate)
+      (funcall denote-completion-prefix-predicate denote-completion-prefix beginning-of-prefix)
+    t))
+
 (declare-function thing-at-point-looking-at "thingatpt" (regexp &optional distance))
 
 (defun denote-completion--subr (id-only)
   "Subroutine to `denote-link' with ID-ONLY and `denote-completion-prefix'."
   (when-let* ((_ (thing-at-point-looking-at (denote-completion--get-prefix)))
               (beginning-of-prefix (match-beginning 0))
+              (_ (denote-completion--prefix-p beginning-of-prefix))
               (beginning-of-input (match-beginning 1))
               (end-of-input (match-end 1))
               (files (denote-completion--get-files)))
