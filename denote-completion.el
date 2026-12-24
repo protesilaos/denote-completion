@@ -81,7 +81,7 @@ and the buffer position at the start of the prefix.  It must then return
 either nil, to signify that the prefix is not acceptable in the context,
 or non-nil to allow completion to continue.
 
-If this user option is set to any bslur beside a function, then it is
+If this user option is set to any value beside a function, then it is
 ignored.  In that case, only the `denote-completion-prefix' is checked
 and it is accepted anywhere in the buffer."
   :group 'denote-completion
